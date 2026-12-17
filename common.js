@@ -23,8 +23,9 @@ async function refreshSuffixes(key) {
 }
 
 // Fill a <select> with suffixes, preselecting `selected` (first one if absent)
+// Label drops the '@' (the popup shows it between the fields); value keeps it: '@x.com' -> label 'x.com'
 function fillSelect(select, suffixes, selected) {
-  select.replaceChildren(...suffixes.map(s => new Option(s, s, false, s === selected)));
+  select.replaceChildren(...suffixes.map(s => new Option(s.slice(1), s, false, s === selected)));
 }
 
 // Split a mailto: link into first recipient, subject and body, e.g.
