@@ -14,3 +14,15 @@ jobs:
           node-version: 22
       - run: node test.js
       - run: npx --yes web-ext@10 lint
+
+  # Shipped files changed -> version must go up; see .github/check-version.sh
+  version:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: .github/check-version.sh "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
