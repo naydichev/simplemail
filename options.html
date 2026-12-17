@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { max-width: 480px; margin: 2em auto; font: 14px system-ui; }
+  input:not([type=checkbox]), select, button { display: block; width: 100%; box-sizing: border-box; margin: 4px 0; }
+</style>
+<h1>simplemail setup</h1>
+<ol>
+  <li>Open <a href="https://app.simplelogin.io/dashboard/api_key" target="_blank">SimpleLogin → API Keys</a> (log in if asked).</li>
+  <li>Enter a name (e.g. "firefox simplemail") and click <b>Create</b>.</li>
+  <li>Copy the key and paste it below.</li>
+</ol>
+<form id="form">
+  <input id="key" type="password" placeholder="SimpleLogin API key" required autofocus>
+  <button>Save</button>
+</form>
+<p id="out"></p>
+
+<section id="prefs" hidden>
+  <h2>Preferences</h2>
+  <label>Default alias domain <select id="suffix"></select></label>
+  <label>Show contacts in your mail client as <select id="nameFormat">
+    <option value="email">bob@example.com</option>
+    <option value="at">bob at example.com</option>
+    <option value="none">reverse alias only (no name)</option>
+  </select></label>
+  <label><input id="compose" type="checkbox"> Open email client after creating the contact</label>
+</section>
+<script src="common.js"></script>
+<script src="options.js"></script>

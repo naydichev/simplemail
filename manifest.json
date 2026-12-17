@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "name": "simplemail",
+  "version": "0.2",
+  "description": "Unofficial. Create SimpleLogin reverse aliases from the toolbar or from mailto: links, so you can email anyone from an alias.",
+  "homepage_url": "https://github.com/naydichev/simplemail",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "simplemail@naydichev.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "authenticationInfo",
+          "personallyIdentifyingInfo"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "https://app.simplelogin.io/*"
+  ],
+  "browser_action": {
+    "default_title": "simplemail",
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "js": ["mailto.js"]
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  }
+}
