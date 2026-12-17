@@ -22,7 +22,7 @@ the link normally.
 
 ## Setup
 
-1. Install the extension. The setup page opens.
+1. Install the extension from [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/simplemail/). The setup page opens.
 2. Create an API key at [SimpleLogin → API Keys](https://app.simplelogin.io/dashboard/api_key).
 3. Paste the key and click **Save**.
 4. Pick your default alias domain and how contacts show in your mail client.
@@ -40,4 +40,4 @@ No build step and no dependencies.
 - Test: `node test.js` and `npx web-ext lint`. CI runs both on every PR.
 - Package: `npx web-ext build` writes the zip to `web-ext-artifacts/`.
 - Release: bump `version` in `manifest.json`, merge, then push a matching tag
-  (`git tag v0.3 && git push origin v0.3`). The `release` workflow submits it to AMO.
+  (`git tag v0.3 && git push origin v0.3`). The `release` workflow submits it to AMO and creates a GitHub release.

@@ -1,9 +1,14 @@
-# Push a tag like v0.3 (matching manifest.json "version") to submit that version to AMO.
+# Push a tag like v0.3 (matching manifest.json "version") to submit that version to AMO
+# and create a GitHub release with the (unsigned) zip and a link to the AMO page.
 # Needs repo secrets AMO_JWT_ISSUER and AMO_JWT_SECRET from addons.mozilla.org -> Manage API Keys.
 name: release
 on:
   push:
     tags: ['v*']
+
+# gh release create needs to write to the repo
+permissions:
+  contents: write
 
 jobs:
   sign:
@@ -26,3 +31,14 @@ jobs:
         env:
           WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
           WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+
+      # Unsigned zip for reading/archiving; regular Firefox installs only the signed AMO build
+      - run: npx --yes web-ext@10 build
+      - run: |
+          gh release create "$GITHUB_REF_NAME" web-ext-artifacts/simplemail-*.zip \
+            --title "simplemail $GITHUB_REF_NAME" --generate-notes \
+            --notes "Install from addons.mozilla.org: https://addons.mozilla.org/firefox/addon/simplemail/ (the new version appears there after Mozilla's review).
+
+          The attached zip is unsigned, so regular Firefox cannot install it."
+        env:
+          GH_TOKEN: ${{ github.token }}
