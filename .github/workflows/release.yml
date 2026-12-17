@@ -1,0 +1,28 @@
+# Push a tag like v0.3 (matching manifest.json "version") to submit that version to AMO.
+# Needs repo secrets AMO_JWT_ISSUER and AMO_JWT_SECRET from addons.mozilla.org -> Manage API Keys.
+name: release
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # A mismatched tag would upload the wrong version number, or fail late at AMO
+      - name: Tag matches manifest version
+        run: test "v$(node -p "require('./manifest.json').version")" = "$GITHUB_REF_NAME"
+
+      - run: node test.js
+      - run: npx --yes web-ext@10 lint
+
+      # Listed versions go to AMO review; don't block the job waiting for approval
+      - run: npx --yes web-ext@10 sign --channel listed --approval-timeout 0
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}

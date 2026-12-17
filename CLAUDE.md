@@ -7,11 +7,13 @@ tag and with `test.js` (loaded through `vm`).
 ## Guardrails
 
 - Keep `browser_specific_settings.gecko.id` as is: the AMO listing is bound to it.
-- Bump `version` in `manifest.json` for every AMO upload; AMO rejects a reused version.
+- Bump `version` in `manifest.json` for every AMO upload; AMO rejects a reused version. The
+  `release` workflow fails unless the pushed tag is `v` + that version.
 - Keep `PRIVACY.md` true. It promises that only the contact address and alias reach
   SimpleLogin, and that a `mailto:` link's subject/body go only to the mail client. A change
   to what leaves the browser updates `PRIVACY.md` and `data_collection_permissions` with it.
-- A new runtime file goes into the `zip` command in `README.md`, or the AMO package lacks it.
+- A new file that is not part of the extension goes into `ignoreFiles` in `web-ext-config.mjs`,
+  or it ships in the AMO package.
 
 ## Decisions a reader would otherwise undo
 
