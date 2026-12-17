@@ -37,6 +37,7 @@ with your own API key. It collects nothing and has no analytics.
 No build step and no dependencies.
 
 - Run: open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → `manifest.json`.
-- Test: `node test.js`
-- Package for addons.mozilla.org:
-  `zip -FS simplemail.zip manifest.json background.js common.js mailto.js options.* popup.* icon.svg`
+- Test: `node test.js` and `npx web-ext lint`. CI runs both on every PR.
+- Package: `npx web-ext build` writes the zip to `web-ext-artifacts/`.
+- Release: bump `version` in `manifest.json`, merge, then push a matching tag
+  (`git tag v0.3 && git push origin v0.3`). The `release` workflow submits it to AMO.
