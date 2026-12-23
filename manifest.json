@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "simplemail",
-  "version": "0.3",
-  "description": "Unofficial. Create SimpleLogin reverse aliases from the toolbar or from mailto: links, so you can email anyone from an alias.",
+  "version": "0.4",
+  "description": "Unofficial, not affiliated with Proton or SimpleLogin. Create SimpleLogin reverse aliases from the toolbar or from mailto: links, so you can email anyone from an alias.",
   "homepage_url": "https://github.com/naydichev/simplemail",
   "browser_specific_settings": {
     "gecko": {

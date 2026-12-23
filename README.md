@@ -3,6 +3,9 @@
 An unofficial Firefox extension for [SimpleLogin](https://simplelogin.io). It gives you a
 reverse alias for any contact in two clicks, so you can email anyone from an alias.
 
+> **Disclaimer:** simplemail is an independent project. It is not affiliated with, endorsed by,
+> or sponsored by Proton AG or SimpleLogin.
+
 ```
 click mailto: link ──► popup, prefilled ──► Enter ──► mail client opens
   (or toolbar icon)      contact + domain               To: "bob at acme.com" <reply+…@your-alias>
